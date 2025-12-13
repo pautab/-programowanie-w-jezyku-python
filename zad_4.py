@@ -1,4 +1,9 @@
-from os import name
+from typing import List
+import requests
+
+print(dir(requests))
+
+url = "https://api.openbrewerydb.org/v1/breweries"
 
 
 class Brewery:
@@ -10,7 +15,7 @@ class Brewery:
         self.address_2 = address_2
         self.address_3 = address_3
         self.city = city
-        self.state = state_province
+        self.state_province = state_province
         self.postal_code = postal_code
         self.country = country
         self.longitude = longitude
@@ -19,27 +24,51 @@ class Brewery:
         self.website_url = website_url
         self.state = state
         self.street = street
-        if
-    def __str__(self):
-        return f"Brewery: id: {self.id}, name: {self.name}, Type of brewery: {self.brewery_type}, Primary street address : {self.address_1}, Secondary address line: {self.address_2}, Third address line: {self.address_3}, City name: {self.city}, State or province: {self.state_province}, Postal or ZIP code: {self.postal_code}, Country name: {self.country}, Longtitude: {self.longtitude}, Latitude: {self.latitude}, Contact phone number: {self.phone}, Brewery Website URL: {self.website_url}, State abbreviation or name: {self.state}, Street address: {self.street}"
 
-import requests
-def get_breweries_from_api() -> list:
-    url = "https://api.openbrewerydb.org/v1/breweries"
+    def __str__(self):
+        return f"Brewery: id: {self.id}, name: {self.name}, Type of brewery: {self.brewery_type}, Primary street address : {self.address_1}, Secondary address line: {self.address_2}, Third address line: {self.address_3}, City name: {self.city}, State or province: {self.state_province}, Postal or ZIP code: {self.postal_code}, Country name: {self.country}, Longitude: {self.longitude}, Latitude: {self.latitude}, Contact phone number: {self.phone}, Brewery Website URL: {self.website_url}, State abbreviation or name: {self.state}, Street address: {self.street}"
+
+
+def get_breweries_from_api(city: str|None) -> list:
+    if city is not None:
+        return requests.get(f"{url}?by_city={city}").json()
+
     return requests.get(url).json()
 
+
 def brewery_factory(breweries: list) -> List[Brewery]:
-    result = []
+    result: List[Brewery] = []
 
     for brewery in breweries:
         obj = Brewery(
-            name=brewery
+            id=brewery.get("id"),
+            name=brewery.get("name"),
+            brewery_type=brewery.get("brewery_type"),
+            address_1=brewery.get("address_1"),
+            address_2=brewery.get("address_2"),
+            address_3=brewery.get("address_3"),
+            city=brewery.get("city"),
+            state_province=brewery.get("state_province"),
+            postal_code=brewery.get("postal_code"),
+            country=brewery.get("country"),
+            longitude=brewery.get("longitude"),
+            latitude=brewery.get("latitude"),
+            phone=brewery.get("phone"),
+            website_url=brewery.get("website_url"),
+            state=brewery.get("state"),
+            street=brewery.get("street"),
         )
+        result.append(obj)
+
+    return result
+
 
 def main():
-    breweries = get_breweries_from_api()
-    breweries = breweries_factory(breweries)
+    breweries = get_breweries_from_api("Berlin")
+    breweries = brewery_factory(breweries)
+
+    for brewery in breweries [:20]:
+        print(brewery)
+
 
 main()
-
-
