@@ -1,13 +1,31 @@
 from typing import List
 import requests
+import argparse
 
-print(dir(requests))
 
 url = "https://api.openbrewerydb.org/v1/breweries"
 
 
 class Brewery:
-    def __init__(self, id: str, name: str, brewery_type: str, address_1: str|None, address_2: str|None, address_3: str|None, city: str, state_province: str, postal_code: str, country: str, longitude: float, latitude: float, phone: str|None, website_url: str|None, state: str, street: str|None):
+    def __init__(
+            self,
+            id: str,
+            name: str,
+            brewery_type: str,
+            address_1: str | None,
+            address_2: str | None,
+            address_3: str | None,
+            city: str,
+            state_province: str,
+            postal_code: str,
+            country: str,
+            longitude: float | None,
+            latitude: float | None,
+            phone: str | None,
+            website_url: str | None,
+            state: str,
+            street: str | None
+    ):
         self.id = id
         self.name = name
         self.brewery_type = brewery_type
@@ -80,12 +98,18 @@ def brewery_factory(breweries: list) -> List[Brewery]:
     return result
 
 
-def main():
-    breweries = get_breweries_from_api("Berlin")
-    breweries = brewery_factory(breweries)
+def get_args():
+    parser = argparse.ArgumentParser(description="Description of your program")
+    parser.add_argument("-c", "--city", help="Filter brewery by city", required=False)
+    return vars(parser.parse_args())
 
-    for brewery in breweries [:20]:
-        print(brewery)
+
+def main():
+    args = get_args()
+    breweries = get_breweries_from_api(city=args["city"])
+
+    print(f"{breweries}")
+    print(f"{len(breweries)}")
 
 
 main()
