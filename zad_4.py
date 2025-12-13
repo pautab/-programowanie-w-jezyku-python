@@ -11,19 +11,19 @@ class Brewery:
         id: str,
         name: str,
         brewery_type: str,
-        address_1: str|None,
-        address_2: str|None,
-        address_3: str|None,
+        address_1: str | None,
+        address_2: str | None,
+        address_3: str | None,
         city: str,
         state_province: str,
         postal_code: str,
         country: str,
-        longitude: float|None,
-        latitude: float|None,
-        phone: str|None,
-        website_url: str|None,
+        longitude: float | None,
+        latitude: float | None,
+        phone: str | None,
+        website_url: str | None,
         state: str,
-        street: str|None
+        street: str | None,
     ):
         self.id = id
         self.name = name
@@ -63,7 +63,7 @@ class Brewery:
 
 
 def get_breweries_from_api() -> list[dict]:
-        return requests.get(url).json()
+    return requests.get(url).json()
 
 
 def brewery_factory(breweries: list) -> List[Brewery]:

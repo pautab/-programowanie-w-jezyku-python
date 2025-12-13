@@ -8,23 +8,23 @@ url = "https://api.openbrewerydb.org/v1/breweries"
 
 class Brewery:
     def __init__(
-            self,
-            id: str,
-            name: str,
-            brewery_type: str,
-            address_1: str | None,
-            address_2: str | None,
-            address_3: str | None,
-            city: str,
-            state_province: str,
-            postal_code: str,
-            country: str,
-            longitude: float | None,
-            latitude: float | None,
-            phone: str | None,
-            website_url: str | None,
-            state: str,
-            street: str | None
+        self,
+        id: str,
+        name: str,
+        brewery_type: str,
+        address_1: str | None,
+        address_2: str | None,
+        address_3: str | None,
+        city: str,
+        state_province: str,
+        postal_code: str,
+        country: str,
+        longitude: float | None,
+        latitude: float | None,
+        phone: str | None,
+        website_url: str | None,
+        state: str,
+        street: str | None,
     ):
         self.id = id
         self.name = name
@@ -64,7 +64,7 @@ class Brewery:
         )
 
 
-def get_breweries_from_api(city: str|None) -> list:
+def get_breweries_from_api(city: str | None) -> list:
     if city is not None:
         return requests.get(f"{url}?by_city={city}").json()
 
